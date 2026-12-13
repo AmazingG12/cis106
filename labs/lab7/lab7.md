@@ -29,3 +29,5 @@
 
 ![question3](q.3.4.png)
 
+![question3](organize.png)
+
