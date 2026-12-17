@@ -94,6 +94,7 @@
 * **Grep Command-Searches the error log for lines containing the word "error."or you can type specific "word"**
 `sudo grep "error" /var/log/apache2/error.log`
 <img src="reviewcommands1.png" alt="Images" width="800px; height: auto;">
+
 * **Print the entire file at once**
 `sudo cat /var/log/apache2/error.log`
 ![errolog](reviewcommand2.png)
