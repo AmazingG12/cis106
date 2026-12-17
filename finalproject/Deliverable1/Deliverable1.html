@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Deliverable1.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> or <div class="page"></div> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="deliverable-1">Deliverable 1</h1>
+<h2 id="questions">Questions</h2>
+<h3 id="what-is-a-webserver">What is a webserver?</h3>
+<p>A web server is a hardware or software that stores , processes and delivers website file such as HTML pages or HTTPS. The web server is a like a librarian living inside the computer that actually know how to find and send the information you want.This is how is work when you request and type a website address , your computer sends a note across the internet to the web server saying &quot;Please me this page&quot;. The webserver act like the librarian who looks at the note and finds the file that mak up that website. Finally the delivery stage is when the server sends those files back to your screen so you can see the website.</p>
+<p><strong>Example:</strong> Nginx</p>
+<h2 id="2-what-are-some-different-web-server-applications">2. What are some different web server applications?</h2>
+<p>Application 1: Apache HTTP Server
+<img src="apa.png" alt="Images" width="300px; height: auto;">
+Apache Http Server has decades of community support. It focuses heavily on being a flexible reliable traditional web server. It allows computer to host website and deliver web content.</p>
+<ul>
+<li><strong>Webite:</strong> <a href="https://httpd.apache.org/">apache website</a></li>
+<li><strong>Available for:</strong> Linux,Windows, macOs,Unix-like systems</li>
+<li>
+<ul>
+<li><strong>Latest version:</strong> 2.4.72 (released December 9, 2026)</li>
+</ul>
+</li>
+</ul>
+<h4 id="application-2-nginx">Application 2: NGINX</h4>
+<img src="nginx.png" alt="Images" width="100px; height: auto;">
+<p>NGINX handles a massive crowd of users in one go. It is the industry standard for high-traffic site such as Netflix because it keeps the server responsive even when traffic spikes using ver little RAM. It's great at being a reverse Proxy and load balancer meaning it acts like the front door for your website.</p>
+<table>
+<thead>
+<tr>
+<th>Website</th>
+<th>Availability</th>
+<th>Latest Version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://nginx.org/en/">NGINX</a></td>
+<td>Free &amp; open-source (BSD-like license) for Unix/Linux &amp; Windows; paid enterprise version (NGINX Plus) via F5</td>
+<td>1.30.9 (Stable) / 1.31.11 (Mainline) (both released December 9, 2026)</td>
+</tr>
+</tbody>
+</table>
+<h4 id="application-3-microsoft-iis">Application 3: Microsoft IIS</h4>
+<img src="Microsoft.png" alt="Images" width="200px; height: auto;">
+<p>ISS is created by Microsoft built specifically to run on the Windows ecosystem for hosting websites and applications. It heavily relies on Windows Server and Microsoft software stack . IIS used in corporate environments as well .</p>
+<ul>
+<li><strong>Webite:</strong> <a href="https://www.iis.net/downloads">Microsoft IIS website</a></li>
+<li><strong>Available for:</strong> Proprietary; built into Windows and Windows Server as an optional OS feature</li>
+<li>
+<ul>
+<li><strong>Latest version:</strong> IIS 10.0 (updated via Windows/Windows Server cumulative patches, including the December 10, 2026 security update; IIS 10.0 Express is at 10.0.2002)</li>
+</ul>
+</li>
+</ul>
+<h3 id="3-what-is-virtualization">3. What is virtualization?</h3>
+<p>Virtualization is a technology that abstracts hardware resources from the physical machine. It allows one physical computer to run multiple virtual computers.The technology that acts as a divider.</p>
+<h3 id="4-what-is-virtualbox">4. What is VirtualBox?</h3>
+<p>A specific software tool called a hypervisor that allows you to easily create and run virtual machines on your current computer. VirtualBox is a virtualization software developed by Oracle.</p>
+<h3 id="5-what-is-a-virtual-machine">5. What is a virtual machine?</h3>
+<p>A virtual machine is a software-only computer that behaves exactly like a real one , complete with its own &quot;fake&quot;hardware and operating system that operates inside a physical computer.You can create a snapshot of a VM,test something risky such as a virus or new software. You can delete it if things go wrong without hurting your actual computer.</p>
+<h3 id="6-what-do-host-machine-and-guest-machine-mean">6. What do host machine and guest machine mean?</h3>
+<ul>
+<li><strong>Host Machine:</strong> A physical computer running virtualization software.</li>
+<li><strong>Guest Machine:</strong> The virtual computer running inside the host machine.</li>
+</ul>
+<h3 id="7-what-is-debian">7. What is Debian?</h3>
+<p>Debian is a highly stable , free and open source operating system built based on the Linux Kernel. It functions as the &quot;brain&quot; of a computer , managing hardware resources and running software.</p>
+<h3 id="8-what-is-a-firewall">8. What is a firewall?</h3>
+<p>A firewall is a digital security guard for your computer or network. It constantly inspects incoming and outgoing traffic to decide what gets through which also blocks unauthorized connections.</p>
+<h3 id="9-what-is-ssh">9. What is SSH?</h3>
+<p>SSH stands for Secure Shell. It allows to securely connect and used to remotely access and manage another computer over an unsecured network. It protects your connection by encrypting all the data sent so that even if someone intercepts the traffic , no one cannot read or steal your sensitive information.</p>
+<h3 id="10what-is-an-ip-address">10.What is an IP Address?</h3>
+<p>IP stands for Internet Protocol. It is a digital home address for your device on a network. A device needs a numerical unique identifier so it can send and receive data without getting lost.</p>
+<h3 id="11what-is-a-network-mask">11.What is a network mask?</h3>
+<p>A network mask is also know as a subnet mask. It is a tool tat tells a network which part of an IP address identifies the specific device and which part identifies the entire network it belongs to. I like to think about such as a mailing address .The ip address is the the full house address and the mask determine which part is the City/zipcode (Network) and the house number is the device.</p>
+<h3 id="12-what-is-port">12. What is port?</h3>
+<p>A numbered logical endpoint used by applications and services to communicate over a network. It is used to keep different types of data organized so the computer does not get confused.
+<strong>Example</strong></p>
+<ul>
+<li>Port 22</li>
+<li>Port 80/443</li>
+<li>Port 25.</li>
+</ul>
+<h3 id="13-what-is-port-forwarding">13. What is port forwarding?</h3>
+<p>Port forwarding redirects network traffic from one port to another device.Without port forwarding your router acts like a one-way-street.You can go out to the internet but the internet can not &quot;see&quot; your internal device.Basically hosting your own services such as a game server web server from a private home network.</p>
+<h3 id="14what-is-a-localhost">14.What is a localhost?</h3>
+<p>Localhost is the standard hostname used to refer to your own <strong>computer</strong> that is being used. Since it stay on your machine machine , traffic to localhost never leaves your computer which makes it invisible to the outside world and even your firewall.</p>
+<h3 id="15what-does-this-ip-address-represent-127001">15.What does this IP address represent 127.0.0.1?</h3>
+<p>It is a universal LoopbackAddress which refers to the local computer. It used to test network services or software running on your own machine. You can compare it to a mirror , it just reflects your own connection back to you. No matter what is always available even if your computer is not connected to the internet.</p>
+<h3 id="16what-is-git">16.What is Git?</h3>
+<p>A free version control system that tracks changes to files and projects allowing you to experiment and collaborate without the risk of breaking your own work. It saves snapshot of your files so you can revert it to a  previous state if something goes wrong.</p>
+<h3 id="17what-is-github">17.What is Github?</h3>
+<p>Github is a cloud-based platform that host Git repositories. GitHub is the place where you upload and share those changes with other in order edit code together from different locations.</p>
+
+</body>
+</html>
